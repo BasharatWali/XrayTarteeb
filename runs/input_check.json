@@ -1,0 +1,39 @@
+{
+  "backbone": "xrv-densenet121-res224-all",
+  "square": "crop",
+  "n_reference": 559,
+  "feature_threshold": 3.2423155307769775,
+  "ae_threshold": 0.037,
+  "rejected": {
+    "held_out_cxr": {
+      "n": 241,
+      "feature": 0.004,
+      "autoencoder": 0.0,
+      "either": 0.004
+    },
+    "inverted": {
+      "n": 81,
+      "feature": 1.0,
+      "autoencoder": 0.185,
+      "either": 1.0
+    },
+    "rotated_90": {
+      "n": 81,
+      "feature": 0.074,
+      "autoencoder": 0.185,
+      "either": 0.247
+    },
+    "upside_down": {
+      "n": 81,
+      "feature": 0.111,
+      "autoencoder": 0.086,
+      "either": 0.185
+    },
+    "non_cxr_photos": {
+      "n": 23,
+      "feature": 1.0,
+      "autoencoder": 0.609,
+      "either": 1.0
+    }
+  }
+}

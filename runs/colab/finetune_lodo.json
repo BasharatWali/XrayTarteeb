@@ -1,0 +1,326 @@
+{
+  "datasets": {
+    "shenzhen": {
+      "n": 662,
+      "n_tb": 336
+    },
+    "montgomery": {
+      "n": 138,
+      "n_tb": 58
+    },
+    "tbx11k": {
+      "n": 8400,
+      "n_tb": 800
+    }
+  },
+  "settings": {
+    "epochs": 5,
+    "batch": 32,
+    "lr_backbone": 2e-05,
+    "lr_head": 0.001,
+    "n_boot": 1000,
+    "seed": 0
+  },
+  "held_out": {
+    "shenzhen": {
+      "frozen_logit_head": {
+        "n": 662,
+        "n_positive": 336,
+        "auc": 0.7411,
+        "auc_ci95": [
+          0.704,
+          0.7787
+        ],
+        "val_auc": 0.9343,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.4994,
+          "sensitivity": 0.711,
+          "sensitivity_ci95": [
+            0.664,
+            0.759
+          ],
+          "specificity": 0.629,
+          "specificity_ci95": [
+            0.577,
+            0.681
+          ],
+          "flag_rate": 0.544
+        }
+      },
+      "frozen_pooled_head": {
+        "n": 662,
+        "n_positive": 336,
+        "auc": 0.6705,
+        "auc_ci95": [
+          0.6293,
+          0.7137
+        ],
+        "val_auc": 0.9932,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.7211,
+          "sensitivity": 0.702,
+          "sensitivity_ci95": [
+            0.652,
+            0.75
+          ],
+          "specificity": 0.512,
+          "specificity_ci95": [
+            0.46,
+            0.567
+          ],
+          "flag_rate": 0.597
+        }
+      },
+      "finetune_pooled_head": {
+        "n": 662,
+        "n_positive": 336,
+        "auc": 0.7914,
+        "auc_ci95": [
+          0.7601,
+          0.8249
+        ],
+        "val_auc": 0.959,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 2.0781,
+          "sensitivity": 0.89,
+          "sensitivity_ci95": [
+            0.854,
+            0.92
+          ],
+          "specificity": 0.479,
+          "specificity_ci95": [
+            0.426,
+            0.531
+          ],
+          "flag_rate": 0.708
+        },
+        "best_epoch": 4
+      },
+      "finetune_logit_head": {
+        "n": 662,
+        "n_positive": 336,
+        "auc": 0.8571,
+        "auc_ci95": [
+          0.8298,
+          0.8842
+        ],
+        "val_auc": 0.9467,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.2947,
+          "sensitivity": 0.899,
+          "sensitivity_ci95": [
+            0.866,
+            0.932
+          ],
+          "specificity": 0.549,
+          "specificity_ci95": [
+            0.494,
+            0.601
+          ],
+          "flag_rate": 0.678
+        },
+        "best_epoch": 5
+      }
+    },
+    "montgomery": {
+      "frozen_logit_head": {
+        "n": 138,
+        "n_positive": 58,
+        "auc": 0.9149,
+        "auc_ci95": [
+          0.8629,
+          0.956
+        ],
+        "val_auc": 0.9326,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.4175,
+          "sensitivity": 0.845,
+          "sensitivity_ci95": [
+            0.741,
+            0.931
+          ],
+          "specificity": 0.85,
+          "specificity_ci95": [
+            0.762,
+            0.925
+          ],
+          "flag_rate": 0.442
+        }
+      },
+      "frozen_pooled_head": {
+        "n": 138,
+        "n_positive": 58,
+        "auc": 0.4689,
+        "auc_ci95": [
+          0.3661,
+          0.5561
+        ],
+        "val_auc": 0.9854,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.6504,
+          "sensitivity": 0.483,
+          "sensitivity_ci95": [
+            0.345,
+            0.603
+          ],
+          "specificity": 0.5,
+          "specificity_ci95": [
+            0.388,
+            0.6
+          ],
+          "flag_rate": 0.493
+        }
+      },
+      "finetune_pooled_head": {
+        "n": 138,
+        "n_positive": 58,
+        "auc": 0.8869,
+        "auc_ci95": [
+          0.8353,
+          0.9354
+        ],
+        "val_auc": 0.9589,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 2.1523,
+          "sensitivity": 0.586,
+          "sensitivity_ci95": [
+            0.466,
+            0.707
+          ],
+          "specificity": 0.938,
+          "specificity_ci95": [
+            0.887,
+            0.988
+          ],
+          "flag_rate": 0.283
+        },
+        "best_epoch": 5
+      },
+      "finetune_logit_head": {
+        "n": 138,
+        "n_positive": 58,
+        "auc": 0.9227,
+        "auc_ci95": [
+          0.8768,
+          0.9627
+        ],
+        "val_auc": 0.9361,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.5312,
+          "sensitivity": 0.724,
+          "sensitivity_ci95": [
+            0.603,
+            0.828
+          ],
+          "specificity": 0.925,
+          "specificity_ci95": [
+            0.863,
+            0.975
+          ],
+          "flag_rate": 0.348
+        },
+        "best_epoch": 4
+      }
+    },
+    "tbx11k": {
+      "frozen_logit_head": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.8381,
+        "auc_ci95": [
+          0.8216,
+          0.8537
+        ],
+        "val_auc": 0.925,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.3744,
+          "sensitivity": 0.916,
+          "sensitivity_ci95": [
+            0.894,
+            0.935
+          ],
+          "specificity": 0.483,
+          "specificity_ci95": [
+            0.472,
+            0.495
+          ],
+          "flag_rate": 0.555
+        }
+      },
+      "frozen_pooled_head": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.8489,
+        "auc_ci95": [
+          0.8352,
+          0.8628
+        ],
+        "val_auc": 0.9282,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": 0.3481,
+          "sensitivity": 0.886,
+          "sensitivity_ci95": [
+            0.864,
+            0.908
+          ],
+          "specificity": 0.623,
+          "specificity_ci95": [
+            0.613,
+            0.634
+          ],
+          "flag_rate": 0.425
+        }
+      },
+      "finetune_pooled_head": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.7327,
+        "auc_ci95": [
+          0.7159,
+          0.7484
+        ],
+        "val_auc": 0.8712,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": -0.2175,
+          "sensitivity": 0.915,
+          "sensitivity_ci95": [
+            0.894,
+            0.934
+          ],
+          "specificity": 0.355,
+          "specificity_ci95": [
+            0.344,
+            0.366
+          ],
+          "flag_rate": 0.67
+        },
+        "best_epoch": 5
+      },
+      "finetune_logit_head": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.5763,
+        "auc_ci95": [
+          0.5555,
+          0.5954
+        ],
+        "val_auc": 0.8333,
+        "at_val_90_sensitivity_threshold": {
+          "threshold": -0.8843,
+          "sensitivity": 0.945,
+          "sensitivity_ci95": [
+            0.929,
+            0.96
+          ],
+          "specificity": 0.129,
+          "specificity_ci95": [
+            0.122,
+            0.138
+          ],
+          "flag_rate": 0.878
+        },
+        "best_epoch": 4
+      }
+    }
+  }
+}

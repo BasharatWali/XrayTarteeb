@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# never commit patient data, worklists, keys or local calibration
+xrt_data/
+data/
+*.dcm
+*.key
+site_calibration*.yaml
+# run outputs are published (runs/); only bulky caches and logs stay out
+runs/features/
+runs/**/*.npz
+runs/**/log*.txt
+examples/*
+!examples/README.md
+.env

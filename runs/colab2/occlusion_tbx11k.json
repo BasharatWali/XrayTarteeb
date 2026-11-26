@@ -1,0 +1,142 @@
+{
+  "datasets": [
+    "tbx11k"
+  ],
+  "n": 8400,
+  "n_tb": 800,
+  "dilate_frac": 0.02,
+  "threshold_90_sensitivity_oof": 0.3358,
+  "auc": {
+    "original": {
+      "pooled": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.921,
+        "auc_ci95": [
+          0.9105,
+          0.9321
+        ]
+      },
+      "tbx11k": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.921,
+        "auc_ci95": [
+          0.9105,
+          0.9321
+        ]
+      }
+    },
+    "no_lungs": {
+      "pooled": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.6722,
+        "auc_ci95": [
+          0.6541,
+          0.6894
+        ]
+      },
+      "tbx11k": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.6722,
+        "auc_ci95": [
+          0.6541,
+          0.6894
+        ]
+      }
+    },
+    "lungs_only": {
+      "pooled": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.8686,
+        "auc_ci95": [
+          0.8542,
+          0.8815
+        ]
+      },
+      "tbx11k": {
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.8686,
+        "auc_ci95": [
+          0.8542,
+          0.8815
+        ]
+      }
+    }
+  },
+  "lesion_test": {
+    "all": {
+      "n": 631,
+      "mean_score": {
+        "original": 0.763,
+        "lesions_inpainted": 0.672,
+        "random_patches_inpainted": 0.545
+      },
+      "drop_lesions": {
+        "mean": 0.091,
+        "ci95": [
+          0.077,
+          0.106
+        ]
+      },
+      "drop_random": {
+        "mean": 0.218,
+        "ci95": [
+          0.199,
+          0.239
+        ]
+      },
+      "extra_drop_from_lesions": {
+        "mean": -0.127,
+        "ci95": [
+          -0.145,
+          -0.109
+        ]
+      },
+      "share_above_threshold": {
+        "original": 0.894,
+        "lesions_inpainted": 0.842,
+        "random_patches_inpainted": 0.7
+      }
+    },
+    "tbx11k": {
+      "n": 631,
+      "mean_score": {
+        "original": 0.763,
+        "lesions_inpainted": 0.672,
+        "random_patches_inpainted": 0.545
+      },
+      "drop_lesions": {
+        "mean": 0.091,
+        "ci95": [
+          0.077,
+          0.106
+        ]
+      },
+      "drop_random": {
+        "mean": 0.218,
+        "ci95": [
+          0.199,
+          0.239
+        ]
+      },
+      "extra_drop_from_lesions": {
+        "mean": -0.127,
+        "ci95": [
+          -0.145,
+          -0.109
+        ]
+      },
+      "share_above_threshold": {
+        "original": 0.894,
+        "lesions_inpainted": 0.842,
+        "random_patches_inpainted": 0.7
+      }
+    },
+    "films_without_control": 168
+  }
+}

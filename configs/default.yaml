@@ -1,0 +1,85 @@
+# XrayTarteeb configuration. Every key is optional; these are the defaults.
+# Load with: xraytarteeb --config configs/default.yaml <command>   (or XRT_CONFIG=...)
+
+model:
+  backbone: xrv-densenet121-res224-all   # or xrv-resnet50-res512-all (slower)
+  model_dir: ~/.cache/xraytarteeb/weights  # env XRT_MODEL_DIR
+  tb_head: null          # null = bundled head for the backbone
+  square: crop           # crop matches XRV pre-training and transferred better; pad keeps the whole film
+  num_threads: null      # CPU threads for torch; null = torch default
+
+quality:
+  feature_check: true    # is the image like the chest X-rays the model knows? (free)
+  feature_threshold: null  # null = value stored with the bundled reference
+  ae_check: false        # extra autoencoder check, ~0.4 s per image, mostly redundant
+  ae_threshold: 0.037
+  min_side_px: 256
+  min_contrast_std: 0.04
+  min_age_years: 15      # WHO CAD recommendation covers people aged 15+
+  allowed_modalities: [CR, DX, DR]
+  blocked_views: [LL, RL, LAT, LATERAL, LLD, RLD, RLO, LLO, RAO, LAO, OBL]
+
+triage:
+  mode: tb_screening           # tb_screening | general (CLI: --mode). See docs/architecture.md
+  tb_threshold: null           # null = TB head default, or site calibration if loaded
+  tb_urgent_threshold: null
+  abnormality_threshold: 0.75  # max over abnormality_findings; 0.5 = each finding's own operating point
+  finding_flag_threshold: 0.75
+  critical_findings: [Pneumothorax]
+  critical_threshold: 0.85
+  routine_max_wait_minutes: 240  # routine films waiting longer are moved up
+  # General mode only. DRAFT mapping, NOT clinically validated: a radiologist must review it.
+  # critical -> URGENT (at critical_threshold), urgent -> HIGH, non_urgent -> ABNORMAL
+  # (both at finding_flag_threshold), ignore -> never moves a film up.
+  urgency_tiers:
+    Pneumothorax: critical
+    Consolidation: urgent
+    Pneumonia: urgent
+    Effusion: urgent
+    Edema: urgent
+    Mass: urgent
+    Lung Opacity: urgent
+    Infiltration: urgent
+    Enlarged Cardiomediastinum: urgent
+    Cardiomegaly: non_urgent
+    Emphysema: non_urgent
+    Fibrosis: non_urgent
+    Pleural_Thickening: non_urgent
+    Nodule: non_urgent
+    Lung Lesion: non_urgent
+    Atelectasis: non_urgent
+    Hernia: ignore
+    Fracture: ignore
+
+explain:
+  enabled: false         # opt-in: heatmaps did not locate lesions in testing (docs/results.md §9)
+  target: auto           # auto | tb | top_finding
+
+privacy:
+  offline: true          # never download at runtime; env XRT_OFFLINE
+  pseudonym_key_file: ~/.config/xraytarteeb/pseudonym.key
+  allow_remote_sinks: false
+  export_source_names: false   # file names can contain patient names; keep them out of events
+  store_previews: true   # PNG previews for the review screen, kept in data_dir
+
+storage:
+  data_dir: ./xrt_data   # worklist DB, audit log, previews; env XRT_DATA_DIR
+
+api:
+  api_key_env: XRT_API_KEY     # the API refuses to start without this key
+  require_api_key: true        # false only for local testing
+  max_upload_mb: 64
+  max_files: 20
+  ui_auth_env: XRT_UI_AUTH     # review-screen logins, "user:password,user2:password2"
+
+# Where finished results are announced. Webhook/FHIR URLs must be on the
+# hospital network unless privacy.allow_remote_sinks is true.
+sinks:
+  - kind: jsonl          # data_dir/events.jsonl
+  # - kind: webhook
+  #   url: http://his.local:8080/events/xray-triage
+  #   headers: {Authorization: "Bearer <token>"}
+  # - kind: fhir
+  #   url: http://fhir.local:8080/fhir
+
+site_calibration: null   # path written by `xraytarteeb calibrate`; env XRT_SITE_CALIBRATION

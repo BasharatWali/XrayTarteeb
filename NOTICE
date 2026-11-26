@@ -1,0 +1,51 @@
+XrayTarteeb
+Copyright 2026 Basharat Ali
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product uses third-party software, model weights and data.
+
+TorchXRayVision (https://github.com/mlmed/torchxrayvision)
+  Library code: Apache License 2.0.
+  Pretrained weights "densenet121-res224-all", "resnet50-res512-all" and the
+  "101-elastic" autoencoder are downloaded from the TorchXRayVision GitHub
+  release; their SHA-256 hashes are pinned in src/xraytarteeb/models/xrv_backend.py.
+  They were trained by the TorchXRayVision authors on public chest X-ray
+  datasets (including NIH ChestX-ray14, PadChest, CheXpert, MIMIC-CXR, OpenI and
+  RSNA Pneumonia). Several of those datasets carry their own research-use terms.
+  Review them before any commercial or clinical deployment.
+  Cohen J.P. et al. TorchXRayVision: A library of chest X-ray datasets and models.
+  MIDL 2022. arXiv:2111.00595
+
+Bundled TB head and feature reference (src/xraytarteeb/assets/*.json)
+  Trained by XrayTarteeb on the NLM Shenzhen and Montgomery County chest X-ray sets
+  (U.S. National Library of Medicine), which are public research datasets.
+  Jaeger S. et al. Two public chest X-ray datasets for computer-aided screening of
+  pulmonary diseases. Quant Imaging Med Surg. 2014;4(6):475-477.
+
+ChestX-Det lung segmentation (TorchXRayVision baseline_models.chestx_det.PSPNet)
+  Used only by scripts/occlusion_tests.py for analysis; not bundled and not used at
+  runtime. Check its terms before any other use.
+  Lian J. et al. A Structure-Aware Relation Network for Thoracic Diseases Detection
+  and Segmentation. IEEE Transactions on Medical Imaging, 2021.
+
+NLM consensus TB regions (montgomery/shenzhen_consensus_roi.csv)
+  Used by scripts/prepare_nlm_roi.py and scripts/evaluate_heatmaps.py; downloaded
+  from NLM, not bundled.
+
+TBX11K (used by notebooks/colab_training.ipynb, not bundled)
+  Media Computing Lab, Nankai University. Creative Commons Attribution 4.0.
+  Liu Y. et al. Rethinking Computer-aided Tuberculosis Diagnosis. CVPR 2020.
+
+Pakistani "Dataset of Tuberculosis Chest X-rays Images" (scripts/prepare_mendeley_pk.py)
+  Kiran S., Jabeen I. Mendeley Data, V3, 2026. doi:10.17632/8j2g3csprk.3. CC BY 4.0.
+  Used for evaluation only; not bundled.
+
+Example figures in runs/
+  Contain films from the NLM Shenzhen and Montgomery sets, TBX11K (CC BY 4.0) and the
+  Pakistani Mendeley set (CC BY 4.0). Changes made: resized, cropped, converted to
+  grayscale, and heatmaps, masks, boxes or inpainted patches drawn on them.
+
+Not used by default, listed for anyone extending the model registry:
+  EVA-X (Apache-2.0); Ark+ (ASU licence, non-commercial only); RAD-DINO
+  (Microsoft Research licence, research only); MedSigLIP and CXR Foundation
+  (Google Health AI Developer Foundations terms).

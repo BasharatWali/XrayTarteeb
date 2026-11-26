@@ -1,0 +1,189 @@
+{
+  "model": {
+    "package_version": "0.1.0",
+    "backbone": "xrv-densenet121-res224-all",
+    "tb_head": "tb-head-1.0",
+    "calibration": "uncalibrated"
+  },
+  "mode": "tb_screening",
+  "priority_share_by_label": {
+    "0": {
+      "n": 7600,
+      "urgent": 0.203,
+      "high": 0.4,
+      "not_assessed": 0.04,
+      "abnormal": 0.0,
+      "routine": 0.357
+    },
+    "1": {
+      "n": 800,
+      "urgent": 0.714,
+      "high": 0.186,
+      "not_assessed": 0.039,
+      "abnormal": 0.0,
+      "routine": 0.061
+    }
+  },
+  "priority_share_by_group": {
+    "health": {
+      "n": 3800,
+      "urgent": 0.131,
+      "high": 0.479,
+      "not_assessed": 0.022,
+      "abnormal": 0.0,
+      "routine": 0.368
+    },
+    "sick": {
+      "n": 3800,
+      "urgent": 0.276,
+      "high": 0.321,
+      "not_assessed": 0.059,
+      "abnormal": 0.0,
+      "routine": 0.345
+    },
+    "tb": {
+      "n": 1,
+      "urgent": 0.0,
+      "high": 1.0,
+      "not_assessed": 0.0,
+      "abnormal": 0.0,
+      "routine": 0.0
+    },
+    "tb_active": {
+      "n": 630,
+      "urgent": 0.732,
+      "high": 0.167,
+      "not_assessed": 0.046,
+      "abnormal": 0.0,
+      "routine": 0.056
+    },
+    "tb_active_latent": {
+      "n": 30,
+      "urgent": 0.9,
+      "high": 0.1,
+      "not_assessed": 0.0,
+      "abnormal": 0.0,
+      "routine": 0.0
+    },
+    "tb_latent": {
+      "n": 139,
+      "urgent": 0.597,
+      "high": 0.288,
+      "not_assessed": 0.014,
+      "abnormal": 0.0,
+      "routine": 0.101
+    }
+  },
+  "flagged_vs_label": {
+    "sensitivity": 0.936,
+    "specificity": 0.371
+  },
+  "thresholds": {
+    "high": 0.3147330997054044,
+    "urgent": 0.7318112562768152,
+    "source": "tb-head-1.0 default, not calibrated for this site"
+  },
+  "not_assessed": 336,
+  "tb_score": {
+    "n": 8064,
+    "n_positive": 769,
+    "auc": 0.8333,
+    "auc_ci95": [
+      0.8169,
+      0.849
+    ]
+  },
+  "abnormality_score": {
+    "n": 8064,
+    "n_positive": 769,
+    "auc": 0.5761,
+    "auc_ci95": [
+      0.5568,
+      0.5959
+    ]
+  },
+  "at_high": {
+    "threshold": 0.3147,
+    "sensitivity": 0.936,
+    "sensitivity_ci95": [
+      0.919,
+      0.954
+    ],
+    "specificity": 0.375,
+    "specificity_ci95": [
+      0.365,
+      0.387
+    ],
+    "flag_rate": 0.654
+  },
+  "at_urgent": {
+    "threshold": 0.7318,
+    "sensitivity": 0.743,
+    "sensitivity_ci95": [
+      0.711,
+      0.772
+    ],
+    "specificity": 0.788,
+    "specificity_ci95": [
+      0.779,
+      0.797
+    ],
+    "flag_rate": 0.262
+  },
+  "at_local_90_sensitivity": {
+    "threshold": 0.4034,
+    "sensitivity": 0.901,
+    "sensitivity_ci95": [
+      0.88,
+      0.922
+    ],
+    "specificity": 0.481,
+    "specificity_ci95": [
+      0.47,
+      0.493
+    ],
+    "flag_rate": 0.556
+  },
+  "tb_vs_each_negative_group": {
+    "health": {
+      "n_negative": 3718,
+      "n": 4487,
+      "n_positive": 769,
+      "auc": 0.8692,
+      "auc_ci95": [
+        0.8526,
+        0.8858
+      ],
+      "specificity_at_high": 0.377
+    },
+    "sick": {
+      "n_negative": 3577,
+      "n": 4346,
+      "n_positive": 769,
+      "auc": 0.796,
+      "auc_ci95": [
+        0.7797,
+        0.8132
+      ],
+      "specificity_at_high": 0.374
+    }
+  },
+  "sensitivity_by_positive_group": {
+    "tb": {
+      "n": 1,
+      "sensitivity_at_high": 1.0
+    },
+    "tb_active": {
+      "n": 601,
+      "sensitivity_at_high": 0.942
+    },
+    "tb_active_latent": {
+      "n": 30,
+      "sensitivity_at_high": 1.0
+    },
+    "tb_latent": {
+      "n": 137,
+      "sensitivity_at_high": 0.898
+    }
+  }
+}

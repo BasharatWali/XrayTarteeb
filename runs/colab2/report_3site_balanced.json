@@ -1,0 +1,288 @@
+{
+  "backbone": "xrv-densenet121-res224-all",
+  "square": "crop",
+  "head_input": "finding_logits",
+  "version": "1.2-balanced",
+  "balance_datasets": true,
+  "created_at": "2026-11-20T09:09:39+00:00",
+  "datasets": {
+    "shenzhen": {
+      "n": 662,
+      "n_tb": 336
+    },
+    "montgomery": {
+      "n": 138,
+      "n_tb": 58
+    },
+    "tbx11k": {
+      "n": 8400,
+      "n_tb": 800
+    }
+  },
+  "target_sensitivity": 0.9,
+  "urgent_specificity": 0.95,
+  "zero_shot_abnormality": {
+    "shenzhen": {
+      "n": 662,
+      "n_positive": 336,
+      "auc": 0.7639,
+      "auc_ci95": [
+        0.7285,
+        0.7993
+      ]
+    },
+    "montgomery": {
+      "n": 138,
+      "n_positive": 58,
+      "auc": 0.8942,
+      "auc_ci95": [
+        0.8308,
+        0.9448
+      ]
+    },
+    "tbx11k": {
+      "n": 8400,
+      "n_positive": 800,
+      "auc": 0.5699,
+      "auc_ci95": [
+        0.5494,
+        0.5889
+      ]
+    }
+  },
+  "lodo": {
+    "finding_logits": {
+      "shenzhen": {
+        "trained_on": [
+          "montgomery",
+          "tbx11k"
+        ],
+        "n": 662,
+        "n_positive": 336,
+        "auc": 0.8124,
+        "auc_ci95": [
+          0.7806,
+          0.8427
+        ],
+        "at_training_threshold": {
+          "threshold": 0.3075,
+          "sensitivity": 0.821,
+          "sensitivity_ci95": [
+            0.78,
+            0.863
+          ],
+          "specificity": 0.552,
+          "specificity_ci95": [
+            0.5,
+            0.604
+          ],
+          "flag_rate": 0.637
+        },
+        "at_local_threshold": {
+          "threshold": 0.206,
+          "specificity": 0.402
+        }
+      },
+      "montgomery": {
+        "trained_on": [
+          "shenzhen",
+          "tbx11k"
+        ],
+        "n": 138,
+        "n_positive": 58,
+        "auc": 0.9187,
+        "auc_ci95": [
+          0.867,
+          0.9604
+        ],
+        "at_training_threshold": {
+          "threshold": 0.3121,
+          "sensitivity": 0.862,
+          "sensitivity_ci95": [
+            0.759,
+            0.948
+          ],
+          "specificity": 0.787,
+          "specificity_ci95": [
+            0.688,
+            0.875
+          ],
+          "flag_rate": 0.486
+        },
+        "at_local_threshold": {
+          "threshold": 0.2042,
+          "specificity": 0.6
+        }
+      },
+      "tbx11k": {
+        "trained_on": [
+          "shenzhen",
+          "montgomery"
+        ],
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.8291,
+        "auc_ci95": [
+          0.8116,
+          0.8454
+        ],
+        "at_training_threshold": {
+          "threshold": 0.2794,
+          "sensitivity": 0.946,
+          "sensitivity_ci95": [
+            0.93,
+            0.961
+          ],
+          "specificity": 0.313,
+          "specificity_ci95": [
+            0.303,
+            0.325
+          ],
+          "flag_rate": 0.711
+        },
+        "at_local_threshold": {
+          "threshold": 0.4318,
+          "specificity": 0.476
+        }
+      }
+    },
+    "pooled": {
+      "shenzhen": {
+        "trained_on": [
+          "montgomery",
+          "tbx11k"
+        ],
+        "n": 662,
+        "n_positive": 336,
+        "auc": 0.7049,
+        "auc_ci95": [
+          0.6646,
+          0.7457
+        ],
+        "at_training_threshold": {
+          "threshold": 0.4965,
+          "sensitivity": 0.836,
+          "sensitivity_ci95": [
+            0.795,
+            0.875
+          ],
+          "specificity": 0.39,
+          "specificity_ci95": [
+            0.334,
+            0.442
+          ],
+          "flag_rate": 0.725
+        },
+        "at_local_threshold": {
+          "threshold": 0.3029,
+          "specificity": 0.267
+        }
+      },
+      "montgomery": {
+        "trained_on": [
+          "shenzhen",
+          "tbx11k"
+        ],
+        "n": 138,
+        "n_positive": 58,
+        "auc": 0.5925,
+        "auc_ci95": [
+          0.4894,
+          0.6862
+        ],
+        "at_training_threshold": {
+          "threshold": 0.4461,
+          "sensitivity": 0.517,
+          "sensitivity_ci95": [
+            0.397,
+            0.638
+          ],
+          "specificity": 0.637,
+          "specificity_ci95": [
+            0.525,
+            0.738
+          ],
+          "flag_rate": 0.428
+        },
+        "at_local_threshold": {
+          "threshold": 0.0001,
+          "specificity": 0.163
+        }
+      },
+      "tbx11k": {
+        "trained_on": [
+          "shenzhen",
+          "montgomery"
+        ],
+        "n": 8400,
+        "n_positive": 800,
+        "auc": 0.865,
+        "auc_ci95": [
+          0.8503,
+          0.8798
+        ],
+        "at_training_threshold": {
+          "threshold": 0.2952,
+          "sensitivity": 0.935,
+          "sensitivity_ci95": [
+            0.917,
+            0.951
+          ],
+          "specificity": 0.494,
+          "specificity_ci95": [
+            0.483,
+            0.505
+          ],
+          "flag_rate": 0.547
+        },
+        "at_local_threshold": {
+          "threshold": 0.3968,
+          "specificity": 0.611
+        }
+      }
+    }
+  },
+  "pooled_cv": {
+    "n": 9200,
+    "n_positive": 1194,
+    "auc": 0.8846,
+    "auc_ci95": [
+      0.8732,
+      0.8952
+    ],
+    "high": {
+      "threshold": 0.2845,
+      "sensitivity": 0.9,
+      "sensitivity_ci95": [
+        0.884,
+        0.916
+      ],
+      "specificity": 0.621,
+      "specificity_ci95": [
+        0.61,
+        0.632
+      ],
+      "flag_rate": 0.447
+    },
+    "urgent": {
+      "threshold": 0.8197,
+      "sensitivity": 0.58,
+      "sensitivity_ci95": [
+        0.551,
+        0.608
+      ],
+      "specificity": 0.95,
+      "specificity_ci95": [
+        0.945,
+        0.954
+      ],
+      "flag_rate": 0.119
+    },
+    "per_dataset_auc": {
+      "shenzhen": 0.8803,
+      "montgomery": 0.9192,
+      "tbx11k": 0.8939
+    }
+  },
+  "head_file": "/content/runs/tb_head_3site_balanced.json"
+}

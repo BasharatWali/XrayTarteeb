@@ -1,0 +1,93 @@
+{
+  "model": {
+    "package_version": "0.1.0",
+    "backbone": "xrv-densenet121-res224-all",
+    "tb_head": "tb-head-1.0",
+    "calibration": "uncalibrated"
+  },
+  "thresholds": {
+    "high": 0.3147330997054044,
+    "urgent": 0.7318112562768152,
+    "source": "tb-head-1.0 default, not calibrated for this site"
+  },
+  "not_assessed": 781,
+  "tb_score": {
+    "n": 2227,
+    "n_positive": 1755,
+    "auc": 0.2936,
+    "auc_ci95": [
+      0.2695,
+      0.3164
+    ]
+  },
+  "abnormality_score": {
+    "n": 2227,
+    "n_positive": 1755,
+    "auc": 0.8805,
+    "auc_ci95": [
+      0.8648,
+      0.8945
+    ]
+  },
+  "at_high": {
+    "threshold": 0.3147,
+    "sensitivity": 0.952,
+    "sensitivity_ci95": [
+      0.941,
+      0.961
+    ],
+    "specificity": 0.008,
+    "specificity_ci95": [
+      0.002,
+      0.017
+    ],
+    "flag_rate": 0.96
+  },
+  "at_urgent": {
+    "threshold": 0.7318,
+    "sensitivity": 0.789,
+    "sensitivity_ci95": [
+      0.77,
+      0.808
+    ],
+    "specificity": 0.038,
+    "specificity_ci95": [
+      0.023,
+      0.057
+    ],
+    "flag_rate": 0.826
+  },
+  "at_local_90_sensitivity": {
+    "threshold": 0.4901,
+    "sensitivity": 0.9,
+    "sensitivity_ci95": [
+      0.886,
+      0.913
+    ],
+    "specificity": 0.008,
+    "specificity_ci95": [
+      0.002,
+      0.017
+    ],
+    "flag_rate": 0.92
+  },
+  "tb_vs_each_negative_group": {
+    "normal": {
+      "n_negative": 472,
+      "n": 2227,
+      "n_positive": 1755,
+      "auc": 0.2936,
+      "auc_ci95": [
+        0.2695,
+        0.3164
+      ],
+      "specificity_at_high": 0.008
+    }
+  },
+  "sensitivity_by_positive_group": {
+    "tb": {
+      "n": 1755,
+      "sensitivity_at_high": 0.952
+    }
+  }
+}

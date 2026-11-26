@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+torchxrayvision>=1.2
+numpy
+opencv-python-headless
+pillow
+pydicom>=3.0
+pylibjpeg
+pylibjpeg-libjpeg
+pydantic>=2.5
+pyyaml

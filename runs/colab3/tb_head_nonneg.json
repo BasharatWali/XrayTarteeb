@@ -1,0 +1,115 @@
+{
+ "format": "xraytarteeb.tb_head/1",
+ "backbone": "xrv-densenet121-res224-all",
+ "version": "1.1-nonneg",
+ "input": "finding_logits",
+ "labels": [
+  "Atelectasis",
+  "Consolidation",
+  "Infiltration",
+  "Pneumothorax",
+  "Edema",
+  "Emphysema",
+  "Fibrosis",
+  "Effusion",
+  "Pneumonia",
+  "Pleural_Thickening",
+  "Cardiomegaly",
+  "Nodule",
+  "Mass",
+  "Hernia",
+  "Lung Lesion",
+  "Fracture",
+  "Lung Opacity",
+  "Enlarged Cardiomediastinum"
+ ],
+ "thresholds": {
+  "high": 0.27428087311442634,
+  "urgent": 0.7264032361520578
+ },
+ "meta": {
+  "trained_on": {
+   "shenzhen": {
+    "n": 662,
+    "n_tb": 336
+   },
+   "montgomery": {
+    "n": 138,
+    "n_tb": 58
+   }
+  },
+  "square": "crop",
+  "C": 3.1622776601683795,
+  "balance_datasets": false,
+  "nonnegative": true,
+  "threshold_source": "pooled 5-fold CV: high at 90% sensitivity, urgent at 95% specificity",
+  "pooled_cv_auc": 0.8805,
+  "lodo_auc": {
+   "shenzhen": 0.7963,
+   "montgomery": 0.9231
+  },
+  "created_at": "2026-11-20T18:57:46+00:00",
+  "intended_use": "Triage ordering of adult frontal chest X-rays. Not for diagnosis."
+ },
+ "intercept": 0.10175984547790827,
+ "mean": [
+  -4.0304646492004395,
+  -4.23631477355957,
+  -2.6632299423217773,
+  -5.46265983581543,
+  -8.471060752868652,
+  -6.191201210021973,
+  -4.354619026184082,
+  -4.662726879119873,
+  -4.093597888946533,
+  -4.497653007507324,
+  -6.656467437744141,
+  -3.7250611782073975,
+  -4.629063606262207,
+  -7.5714898109436035,
+  -9.014951705932617,
+  -4.11301326751709,
+  -2.638841390609741,
+  -5.255307674407959
+ ],
+ "scale": [
+  1.3565664291381836,
+  1.1649360656738281,
+  1.110884428024292,
+  1.4429813623428345,
+  2.121919870376587,
+  1.3688971996307373,
+  1.1853084564208984,
+  1.592169165611267,
+  1.508100986480713,
+  1.193611979484558,
+  2.1633641719818115,
+  0.9817531108856201,
+  1.5780094861984253,
+  1.6458829641342163,
+  3.2437760829925537,
+  0.8386018872261047,
+  1.3124791383743286,
+  1.4215314388275146
+ ],
+ "coef": [
+  0.0,
+  0.0,
+  0.0,
+  1.2013541460037231,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.48918065428733826,
+  0.0,
+  0.0,
+  0.8621612191200256,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "datasets": {
+    "shenzhen": 662,
+    "montgomery": 138,
+    "pakistan": 3008
+  },
+  "thresholds_bits": {
+    "average_hash": 2,
+    "difference_hash": 3
+  },
+  "confirm_threshold": 0.9,
+  "cross_dataset_matches": {
+    "montgomery | pakistan": {
+      "candidates": 1,
+      "confirmed": 0,
+      "confirmed_label_disagreements": 0,
+      "max_detail_similarity": 0.153,
+      "examples": [
+        {
+          "a": "montgomery/MCUCXR_0020_0.png",
+          "b": "pakistan/normal_others_257.jpg",
+          "same_label": true,
+          "detail_similarity": 0.153,
+          "confirmed": false
+        }
+      ]
+    }
+  }
+}

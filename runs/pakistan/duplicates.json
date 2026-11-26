@@ -1,0 +1,39 @@
+{
+  "films": 3008,
+  "tb": 2494,
+  "normal": 514,
+  "exact_duplicate_groups": 26,
+  "files_in_exact_groups": 52,
+  "near_duplicate_groups": 56,
+  "files_in_near_groups": 136,
+  "near_groups_mixing_tb_and_normal": 0,
+  "examples": [
+    [
+      "normal_others_100.jpg",
+      "normal_others_177.jpg",
+      "normal_others_255.jpg",
+      "normal_others_304.jpg",
+      "normal_others_316.jpg",
+      "normal_others_460.jpg",
+      "normal_others_96.jpg"
+    ],
+    [
+      "normal_others_101.jpg",
+      "normal_others_50.jpg",
+      "normal_others_9.jpg"
+    ],
+    [
+      "normal_others_104.jpg",
+      "normal_others_46.jpg"
+    ],
+    [
+      "normal_others_109.jpg",
+      "normal_others_11.jpg",
+      "normal_others_305.jpg"
+    ],
+    [
+      "normal_others_111.jpg",
+      "normal_others_443.jpg"
+    ]
+  ]
+}

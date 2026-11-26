@@ -1,0 +1,16 @@
+{
+  "scores only": {
+    "median_ms": 216,
+    "p90_ms": 256
+  },
+  "scores + heatmap": {
+    "median_ms": 223,
+    "p90_ms": 238
+  },
+  "scores + heatmap + autoencoder check": {
+    "median_ms": 700,
+    "p90_ms": 754
+  },
+  "torch_threads": 4,
+  "n_images": 40
+}

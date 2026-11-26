@@ -1,0 +1,67 @@
+{
+  "datasets": {
+    "shenzhen": 662,
+    "montgomery": 138,
+    "tbx11k": 8400,
+    "pakistan": 3008
+  },
+  "thresholds_bits": {
+    "average_hash": 2,
+    "difference_hash": 3
+  },
+  "cross_dataset_matches": {
+    "shenzhen | tbx11k": {
+      "pairs": 399,
+      "label_disagreements": 167,
+      "examples": [
+        {
+          "a": "shenzhen/CHNCXR_0001_0.png",
+          "b": "tbx11k/health/h1039.png",
+          "same_label": true
+        },
+        {
+          "a": "shenzhen/CHNCXR_0001_0.png",
+          "b": "tbx11k/health/h4314.png",
+          "same_label": true
+        },
+        {
+          "a": "shenzhen/CHNCXR_0006_0.png",
+          "b": "tbx11k/health/h3252.png",
+          "same_label": true
+        },
+        {
+          "a": "shenzhen/CHNCXR_0012_0.png",
+          "b": "tbx11k/tb/tb0294.png",
+          "same_label": false
+        },
+        {
+          "a": "shenzhen/CHNCXR_0012_0.png",
+          "b": "tbx11k/tb/tb0576.png",
+          "same_label": false
+        }
+      ]
+    },
+    "montgomery | pakistan": {
+      "pairs": 1,
+      "label_disagreements": 0,
+      "examples": [
+        {
+          "a": "montgomery/MCUCXR_0020_0.png",
+          "b": "pakistan/normal_others_257.jpg",
+          "same_label": true
+        }
+      ]
+    },
+    "tbx11k | pakistan": {
+      "pairs": 1,
+      "label_disagreements": 1,
+      "examples": [
+        {
+          "a": "tbx11k/sick/s4610.png",
+          "b": "pakistan/tb_TB.776.jpg",
+          "same_label": false
+        }
+      ]
+    }
+  }
+}

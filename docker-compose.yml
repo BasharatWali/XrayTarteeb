@@ -1,0 +1,50 @@
+# Local stack: REST API, radiologist UI and DICOM receiver sharing one worklist.
+# Optional Orthanc PACS for testing DICOM routing: docker compose --profile pacs up
+services:
+  api:
+    build: .
+    command: ["serve-api", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      XRT_API_KEY: ${XRT_API_KEY:?set XRT_API_KEY before starting}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+    volumes: [xrt_data:/data, xrt_key:/home/xrt/.config/xraytarteeb]
+    networks: [hospital]
+
+  ui:
+    build: .
+    command: ["serve-ui", "--host", "0.0.0.0", "--port", "7860"]
+    environment:
+      XRT_UI_AUTH: ${XRT_UI_AUTH:?set XRT_UI_AUTH as user:password[,user2:password2]}
+    ports: ["127.0.0.1:7860:7860"]
+    volumes: [xrt_data:/data, xrt_key:/home/xrt/.config/xraytarteeb]
+    networks: [hospital]
+
+  dicom:
+    build: .
+    command: ["listen-dicom", "--ae-title", "XRAYTARTEEB", "--port", "11112"]
+    ports: ["11112:11112"]
+    volumes: [xrt_data:/data, xrt_key:/home/xrt/.config/xraytarteeb]
+    networks: [hospital]
+
+  orthanc:
+    profiles: [pacs]
+    image: orthancteam/orthanc:latest   # pin a version for production
+    environment:
+      ORTHANC__DICOM_MODALITIES: '{"xrt": ["XRAYTARTEEB", "dicom", 11112]}'
+      ORTHANC__AUTHENTICATION_ENABLED: "false"
+      ORTHANC__LUA_SCRIPTS: '["/scripts/autoroute.lua"]'
+    volumes: [./deploy/orthanc/autoroute.lua:/scripts/autoroute.lua:ro]
+    ports: ["127.0.0.1:8042:8042", "4242:4242"]
+    networks: [hospital]
+
+volumes:
+  xrt_data:
+  xrt_key:
+
+networks:
+  hospital:
+    # internal: true blocks all outbound traffic; ports bound above still work from the host
+    internal: false

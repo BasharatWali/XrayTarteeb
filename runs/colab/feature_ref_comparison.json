@@ -1,0 +1,60 @@
+{
+  "data": [
+    "shenzhen",
+    "montgomery"
+  ],
+  "references": {
+    "feature_ref_xrv-densenet121-res224-all_crop.json": {
+      "threshold": 3.4103214740753174,
+      "reference_n": 800,
+      "rejected": {
+        "real_cxr": {
+          "n": 800,
+          "rate": 0.005
+        },
+        "inverted": {
+          "n": 201,
+          "rate": 0.99
+        },
+        "rotated_90": {
+          "n": 201,
+          "rate": 0.04
+        },
+        "upside_down": {
+          "n": 201,
+          "rate": 0.08
+        },
+        "non_cxr_photos": {
+          "n": 23,
+          "rate": 1.0
+        }
+      }
+    },
+    "feature_ref_3site.json": {
+      "threshold": 4.184176921844482,
+      "reference_n": 9200,
+      "rejected": {
+        "real_cxr": {
+          "n": 800,
+          "rate": 0.03
+        },
+        "inverted": {
+          "n": 201,
+          "rate": 0.995
+        },
+        "rotated_90": {
+          "n": 201,
+          "rate": 0.08
+        },
+        "upside_down": {
+          "n": 201,
+          "rate": 0.119
+        },
+        "non_cxr_photos": {
+          "n": 23,
+          "rate": 1.0
+        }
+      }
+    }
+  }
+}
