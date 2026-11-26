@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Assemble a Hugging Face Space folder from this repo.
 #   deploy/huggingface/build_space.sh [OUT_DIR] [EXAMPLE_IMAGES...]
-# Then: cd OUT_DIR && git init && git remote add origin https://huggingface.co/spaces/<user>/xraytarteeb
-#       git add . && git commit -m "XrayTarteeb demo" && git push origin main
+# Then upload (a plain git push is rejected because the example images are binary):
+#   hf upload <user>/XrayTarteeb OUT_DIR . --repo-type space
+# Works on CPU or ZeroGPU hardware (app.py detects ZeroGPU).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"

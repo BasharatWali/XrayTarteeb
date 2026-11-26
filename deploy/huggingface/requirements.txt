@@ -1,6 +1,7 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-torchvision
+# CUDA build pinned to a ZeroGPU-supported release; it also runs on CPU
+torch==2.13.0
+torchvision==0.28.0
+spaces
 torchxrayvision>=1.2
 numpy
 opencv-python-headless

@@ -202,7 +202,10 @@ tests/              run without model weights (fake backbone)
 ## Hugging Face Space
 
 `deploy/huggingface/build_space.sh dist/hf_space data/montgomery/images/MCUCXR_0104_1.png ...`
-assembles a demo Space (demo mode stores nothing). Push it to a Gradio Space.
+assembles a demo Space (demo mode stores nothing). Upload it to a Gradio Space with
+`hf upload <user>/XrayTarteeb dist/hf_space . --repo-type space`; a plain `git push` is rejected
+because the example images are binary. It runs on CPU or ZeroGPU hardware. On ZeroGPU each batch
+borrows a GPU through `@spaces.GPU`; hospital installs stay CPU-only.
 
 ## Acknowledgements
 

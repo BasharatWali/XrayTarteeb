@@ -13,6 +13,7 @@ import os
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # no telemetry from hospital servers
 
 from pathlib import Path  # noqa: E402
+from typing import Callable  # noqa: E402
 
 import gradio as gr  # noqa: E402
 import numpy as np  # noqa: E402
@@ -22,6 +23,7 @@ from ..schemas import DISCLAIMER, Review, ReviewDecision, TriageResult  # noqa: 
 
 COLUMNS = ["#", "Priority", "TB score", "Abnormality", "Model flags", "Quality", "File"]
 EXAMPLES_DIR = Path(os.environ.get("XRT_EXAMPLES_DIR", "examples"))
+DEMO_MAX_FILES = 50  # keeps one demo batch inside a GPU time slot
 
 HEADER = """# XrayTarteeb · chest X-ray triage
 Upload a batch of chest X-rays (DICOM, PNG or JPG). Each one is scored for signs of TB and other
@@ -70,12 +72,23 @@ def _details(r: TriageResult, overdue: bool = False) -> str:
     return "\n".join(lines)
 
 
-def build(settings: Settings | None = None, demo: bool = False) -> gr.Blocks:
+def build(settings: Settings | None = None, demo: bool = False, gpu: Callable | None = None) -> gr.Blocks:
+    """gpu: optional decorator for the demo's scoring step, e.g. spaces.GPU on ZeroGPU.
+
+    It wraps only a pure function (paths in, results out), because ZeroGPU runs it in a
+    forked worker and pickles the results back.
+    """
     settings = settings or Settings.load()
     if demo:
         from ..engine import TriageEngine, sort_outputs
 
         engine, service = TriageEngine(settings), None
+
+        def score(paths: list[str]) -> list:
+            return sort_outputs([engine.triage(p) for p in paths])
+
+        if gpu is not None:
+            score = gpu(score)
     else:
         from ..service import TriageService
 
@@ -90,7 +103,9 @@ def build(settings: Settings | None = None, demo: bool = False) -> gr.Blocks:
         if not paths:
             raise gr.Error("Add at least one image")
         if demo:
-            outs = sort_outputs([engine.triage(p) for p in paths])
+            if len(paths) > DEMO_MAX_FILES:
+                raise gr.Error(f"The demo takes up to {DEMO_MAX_FILES} images at a time")
+            outs = score(paths)
             session = {o.result.result_id: (o.result, _u8(o.image), o.overlay()) for o in outs}
             order = [o.result.result_id for o in outs]
             rows = [_row(i, o.result) for i, o in enumerate(outs, 1)]
