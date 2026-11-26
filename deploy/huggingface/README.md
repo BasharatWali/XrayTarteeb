@@ -25,4 +25,5 @@ the open-source package on their own server, where no image leaves the building.
   free GPU time on Hugging Face (more if you are logged in). Batches are capped at 50 images.
 - Sample images come from the public NLM Montgomery County and Shenzhen chest X-ray sets
   (Jaeger et al., Quant Imaging Med Surg 2014).
-- Model: TorchXRayVision DenseNet-121 with a linear TB head. See the model card in the repository.
+- Model: TorchXRayVision DenseNet-121 with a linear TB head.
+- Code, model card and full results: [github.com/BasharatWali/XrayTarteeb](https://github.com/BasharatWali/XrayTarteeb).

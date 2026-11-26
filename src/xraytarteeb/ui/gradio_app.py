@@ -109,10 +109,11 @@ def build(settings: Settings | None = None, demo: bool = False, gpu: Callable | 
             session = {o.result.result_id: (o.result, _u8(o.image), o.overlay()) for o in outs}
             order = [o.result.result_id for o in outs]
             rows = [_row(i, o.result) for i, o in enumerate(outs, 1)]
-            return rows, order, session
-        service.process_many([(p, Path(p).name) for p in paths], channel="ui")
-        rows, order = refresh()
-        return rows, order, session
+        else:
+            service.process_many([(p, Path(p).name) for p in paths], channel="ui")
+            rows, order = refresh()
+        # Open the top of the queue straight away; clicking a row shows another film.
+        return rows, order, session, *show(order[0] if order else None, session)
 
     def refresh():
         items = service.worklist.items(limit=500)
@@ -130,7 +131,11 @@ def build(settings: Settings | None = None, demo: bool = False, gpu: Callable | 
         idx = evt.index[0] if isinstance(evt.index, (list, tuple)) else evt.index
         if idx is None or idx >= len(order):
             return None, None, "", None
-        rid = order[idx]
+        return show(order[idx], session)
+
+    def show(rid, session):
+        if rid is None:
+            return None, None, "", None
         if demo:
             r, image, ov = session[rid]
             return image, ov, _details(r), rid
@@ -170,7 +175,7 @@ def build(settings: Settings | None = None, demo: bool = False, gpu: Callable | 
                 if not demo:
                     refresh_btn = gr.Button("Refresh worklist")
         table = gr.Dataframe(headers=COLUMNS, interactive=False, wrap=True,
-                             label="Worklist: read from the top. Click a row to review.")
+                             label="Worklist: read from the top. The top film is shown below; click a row to review another.")
         with gr.Row():
             img = gr.Image(label="X-ray", interactive=False, height=520)
             ov = gr.Image(label="Model attention (not a lesion locator)", interactive=False, height=520,
@@ -186,7 +191,7 @@ def build(settings: Settings | None = None, demo: bool = False, gpu: Callable | 
                 status = gr.Markdown()
         gr.Markdown(f"<sub>{DISCLAIMER}</sub>")
 
-        run_btn.click(run, [files, session], [table, order, session])
+        run_btn.click(run, [files, session], [table, order, session, img, ov, details, selected])
         table.select(select, [order, session], [img, ov, details, selected])
         if examples:
             ex_btn.click(lambda: examples, None, files)

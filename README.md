@@ -8,6 +8,8 @@ queue so the most urgent films are read first. It runs on a hospital's
 own CPU server, so no image or patient data leaves the building. It is built as one feature module
 of a larger hospital system, with DICOM, REST, FHIR and event interfaces.
 
+**Live demo:** [Hugging Face Space](https://huggingface.co/spaces/basharatwali/XrayTarteeb), with public sample X-rays.
+
 > **Triage aid only.** It reorders the queue and never makes a diagnosis. A qualified reader reads
 > every film. It is not a cleared medical device.
 
@@ -46,6 +48,22 @@ Routine (and abnormal) films waiting longer than 4 hours move up, so nothing wai
 General mode orders films by *type of finding*, then by the model's confidence that the finding
 is present. It is **not** a severity score, and its tier mapping is a draft that a radiologist
 must sign off (`docs/architecture.md`).
+
+### Sample run on the live demo
+
+![The live demo after triaging the four sample X-rays: both TB films ranked URGENT at the top, both normal films ROUTINE, with the most urgent film open below](docs/images/demo_space.png)
+
+The [live demo](https://huggingface.co/spaces/basharatwali/XrayTarteeb) ranked its four sample films like this:
+
+| Rank | Film | Dataset label | Priority | TB score | Abnormality |
+|---|---|---|---|---|---|
+| 1 | MCUCXR_0104_1 | TB | Urgent | 0.91 | 0.54 |
+| 2 | CHNCXR_0455_1 | TB | Urgent | 0.90 | 0.80 (lung opacity flagged) |
+| 3 | MCUCXR_0001_0 | Normal | Routine | 0.17 | 0.58 |
+| 4 | CHNCXR_0001_0 | Normal | Routine | 0.15 | 0.51 |
+
+These films come from the Montgomery and Shenzhen sets the TB head was trained on, so they show
+what the output looks like, not how accurate it is. For accuracy, see Results.
 
 ## Results
 
@@ -200,6 +218,8 @@ tests/              run without model weights (fake backbone)
 ```
 
 ## Hugging Face Space
+
+Live: [huggingface.co/spaces/basharatwali/XrayTarteeb](https://huggingface.co/spaces/basharatwali/XrayTarteeb).
 
 `deploy/huggingface/build_space.sh dist/hf_space data/montgomery/images/MCUCXR_0104_1.png ...`
 assembles a demo Space (demo mode stores nothing). Upload it to a Gradio Space with

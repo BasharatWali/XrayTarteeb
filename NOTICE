@@ -40,7 +40,7 @@ Pakistani "Dataset of Tuberculosis Chest X-rays Images" (scripts/prepare_mendele
   Kiran S., Jabeen I. Mendeley Data, V3, 2026. doi:10.17632/8j2g3csprk.3. CC BY 4.0.
   Used for evaluation only; not bundled.
 
-Example figures in runs/
+Example figures in runs/ and docs/images/
   Contain films from the NLM Shenzhen and Montgomery sets, TBX11K (CC BY 4.0) and the
   Pakistani Mendeley set (CC BY 4.0). Changes made: resized, cropped, converted to
   grayscale, and heatmaps, masks, boxes or inpainted patches drawn on them.
