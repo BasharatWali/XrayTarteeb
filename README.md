@@ -27,11 +27,7 @@ Full evidence and sources: [docs/research.md](docs/research.md).
 
 ## What it does
 
-```
-DICOM / PNG / JPG ─► quality checks ─► DenseNet-121 (18 findings) ─► TB head ─► priority + reasons
-                     (view, age, modality,            │                            │
-                      resolution, not-a-CXR)          └──► heatmap (opt-in)        └─► worklist, FHIR, events
-```
+![XrayTarteeb architecture: chest X-rays come in from PACS, upload or a watch folder; are read and checked; scored by a frozen TorchXRayVision model into a TB score and an abnormality score, with an opt-in heatmap; ranked by priority; then sent to the worklist, hospital systems and the radiologist review screen](docs/images/architecture.png)
 
 Two modes share the same model (`--mode` or `triage.mode`):
 
